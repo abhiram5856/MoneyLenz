@@ -70,6 +70,21 @@ git push
 
 - **Custom domain error:** if you don’t own a real domain (like `example.com`), leave the custom domain field empty in **Settings → Pages**. GitHub Pages requires a full domain name.
 
+### ✅ Fresh repo (cleanest option)
+
+If you want to avoid confusion, create a brand‑new repo that only contains the static files:
+
+```bash
+git init
+git add index.html style.css README.md .nojekyll
+git commit -m "Initial static MoneyLenz site"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<new-repo>.git
+git push -u origin main
+```
+
+Then enable **Settings → Pages** for that new repo (Branch: `main`, Folder: `/ (root)`).
+
 ## 🧠 Learning Philosophy
 
 This project is built alongside a 21-day SQL challenge and focuses on:
