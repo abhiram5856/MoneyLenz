@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyLenz Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="logo">₹</span>
+          <div>
+            <h1>MoneyLenz</h1>
+            <p>Visualize your spending habits</p>
+          </div>
+        </div>
+
+        <section class="card form-card">
+          <header>
+            <h2>Add New Expense</h2>
+          </header>
+          <div class="input-group">
+            <label>Description (or AI)</label>
+            <div class="inline-input">
+              <input type="text" placeholder="eg. groceries" />
+              <button class="chip">Auto</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Amount</label>
+            <input type="text" placeholder="1200" />
+          </div>
+          <div class="input-group">
+            <label>Category</label>
+            <select>
+              <option>Health</option>
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Payment Method</label>
+            <div class="pill-group">
+              <button class="pill active">Cash</button>
+              <button class="pill">UPI</button>
+              <button class="pill">Card</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Highlight Priority</label>
+            <div class="pill-group">
+              <button class="pill">Low</button>
+              <button class="pill">Medium</button>
+              <button class="pill active">High</button>
+            </div>
+          </div>
+          <button class="primary">Add Expense</button>
+        </section>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <h2>Dashboard</h2>
+          <div class="profile">Profile</div>
+        </header>
+
+        <section class="kpi-grid">
+          <div class="card kpi">
+            <p>Total Spent</p>
+            <h3>₹14,680.00</h3>
+            <span>this month</span>
+          </div>
+          <div class="card kpi highlight">
+            <p>Expenses</p>
+            <h3>₹14,680.00</h3>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="card chart-card">
+            <h3>Spending Distribution</h3>
+            <div class="chart-wrap">
+              <canvas id="spendingChart"></canvas>
+            </div>
+          </div>
+          <div class="card activity-card">
+            <div class="activity-header">
+              <h3>Recent Activity</h3>
+              <span>View all</span>
+            </div>
+            <ul>
+              <li>
+                <div>
+                  <p>Food</p>
+                  <span>4 expenses</span>
+                </div>
+                <strong>-₹450.00</strong>
+              </li>
+              <li>
+                <div>
+                  <p>Travel</p>
+                  <span>2 expenses</span>
+                </div>
+                <strong>-₹750.00</strong>
+              </li>
+              <li>
+                <div>
+                  <p>Shopping</p>
+                  <span>3 expenses</span>
+                </div>
+                <strong>-₹1,000.00</strong>
+              </li>
+              <li>
+                <div>
+                  <p>Food</p>
+                  <span>2 expenses</span>
+                </div>
+                <strong>-₹350.00</strong>
+              </li>
+              <li>
+                <div>
+                  <p>Shopping</p>
+                  <span>1 expense</span>
+                </div>
+                <strong>-₹620.00</strong>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const chartContext = document.getElementById("spendingChart");
+      const spendingChart = new Chart(chartContext, {
+        type: "doughnut",
+        data: {
+          labels: ["Food", "Travel", "Shopping", "Bills"],
+          datasets: [
+            {
+              data: [38, 22, 28, 12],
+              backgroundColor: ["#1c1d2f", "#4c4f7a", "#f36a61", "#ffd7d4"],
+              borderWidth: 0,
+            },
+          ],
+        },
+        options: {
+          cutout: "72%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
