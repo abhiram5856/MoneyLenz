@@ -57,6 +57,22 @@ python app.py
 
 Open `http://127.0.0.1:5000/` in your browser.
 
+## 🚢 Deploy
+
+### Gunicorn (production)
+
+```bash
+pip install -r requirements.txt
+gunicorn wsgi:app
+```
+
+### Docker
+
+```bash
+docker build -t moneylenz .
+docker run --rm -p 5000:5000 moneylenz
+```
+
 ## 🧠 Learning Philosophy
 
 This project is built alongside a 21-day SQL challenge and focuses on:
