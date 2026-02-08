@@ -58,6 +58,18 @@ Open `http://127.0.0.1:8000/` in your browser.
 3. Set **Source** to your default branch and **/ (root)** folder.
 4. Save. Your site will be available at the Pages URL GitHub shows you.
 
+### Troubleshooting GitHub Pages
+
+- **"Page not found" or old Flask files still show up:** make sure your repo root only has `index.html`, `style.css`, and `README.md`. If you still see Flask files in GitHub, remove them locally and push:
+
+```bash
+git rm -r app.py templates static wsgi.py requirements.txt Procfile Dockerfile
+git commit -m "Remove Flask server files for static Pages site"
+git push
+```
+
+- **Custom domain error:** if you don’t own a real domain (like `example.com`), leave the custom domain field empty in **Settings → Pages**. GitHub Pages requires a full domain name.
+
 ## 🧠 Learning Philosophy
 
 This project is built alongside a 21-day SQL challenge and focuses on:
