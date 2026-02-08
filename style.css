@@ -156,6 +156,24 @@ body {
 .profile {
   font-size: 13px;
   color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.profile:hover {
+  background: #f2f3f7;
+}
+
+.link-button {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
 }
 
 .kpi-grid {

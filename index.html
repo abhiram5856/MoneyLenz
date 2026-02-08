@@ -30,17 +30,17 @@
           <div class="input-group">
             <label>Description (or AI)</label>
             <div class="inline-input">
-              <input type="text" placeholder="eg. groceries" />
-              <button class="chip">Auto</button>
+              <input id="expense-description" type="text" placeholder="eg. groceries" />
+              <button class="chip" type="button">Auto</button>
             </div>
           </div>
           <div class="input-group">
             <label>Amount</label>
-            <input type="text" placeholder="1200" />
+            <input id="expense-amount" type="text" placeholder="1200" />
           </div>
           <div class="input-group">
             <label>Category</label>
-            <select>
+            <select id="expense-category">
               <option>Health</option>
               <option>Food</option>
               <option>Travel</option>
@@ -49,28 +49,28 @@
           </div>
           <div class="input-group">
             <label>Payment Method</label>
-            <div class="pill-group">
-              <button class="pill active">Cash</button>
-              <button class="pill">UPI</button>
-              <button class="pill">Card</button>
+            <div class="pill-group" data-pill-group="payment">
+              <button class="pill active" type="button">Cash</button>
+              <button class="pill" type="button">UPI</button>
+              <button class="pill" type="button">Card</button>
             </div>
           </div>
           <div class="input-group">
             <label>Highlight Priority</label>
-            <div class="pill-group">
-              <button class="pill">Low</button>
-              <button class="pill">Medium</button>
-              <button class="pill active">High</button>
+            <div class="pill-group" data-pill-group="priority">
+              <button class="pill" type="button">Low</button>
+              <button class="pill" type="button">Medium</button>
+              <button class="pill active" type="button">High</button>
             </div>
           </div>
-          <button class="primary">Add Expense</button>
+          <button class="primary" id="add-expense" type="button">Add Expense</button>
         </section>
       </aside>
 
       <main class="content">
         <header class="topbar">
           <h2>Dashboard</h2>
-          <div class="profile">Profile</div>
+          <button class="profile" id="profile-button" type="button">Profile</button>
         </header>
 
         <section class="kpi-grid">
@@ -95,9 +95,9 @@
           <div class="card activity-card">
             <div class="activity-header">
               <h3>Recent Activity</h3>
-              <span>View all</span>
+              <button class="link-button" id="view-all" type="button">View all</button>
             </div>
-            <ul>
+            <ul id="activity-list">
               <li>
                 <div>
                   <p>Food</p>
@@ -165,6 +165,65 @@
             },
           },
         },
+      });
+
+      const updateActivePill = (group) => {
+        group.addEventListener("click", (event) => {
+          const pill = event.target.closest(".pill");
+          if (!pill) return;
+          group.querySelectorAll(".pill").forEach((button) => {
+            button.classList.remove("active");
+          });
+          pill.classList.add("active");
+        });
+      };
+
+      document.querySelectorAll("[data-pill-group]").forEach((group) => {
+        updateActivePill(group);
+      });
+
+      const profileButton = document.getElementById("profile-button");
+      profileButton.addEventListener("click", () => {
+        alert("Profile settings are coming soon.");
+      });
+
+      const viewAllButton = document.getElementById("view-all");
+      viewAllButton.addEventListener("click", () => {
+        alert("Full activity view will be available soon.");
+      });
+
+      const addExpenseButton = document.getElementById("add-expense");
+      addExpenseButton.addEventListener("click", () => {
+        const descriptionInput = document.getElementById("expense-description");
+        const amountInput = document.getElementById("expense-amount");
+        const categorySelect = document.getElementById("expense-category");
+        const paymentMethod = document.querySelector(
+          "[data-pill-group=\"payment\"] .pill.active"
+        );
+
+        const description = descriptionInput.value.trim() || "New expense";
+        const amountValue = Number.parseFloat(amountInput.value);
+        const amount = Number.isFinite(amountValue)
+          ? amountValue.toLocaleString("en-IN", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })
+          : "0.00";
+
+        const activityList = document.getElementById("activity-list");
+        const listItem = document.createElement("li");
+
+        listItem.innerHTML = `
+          <div>
+            <p>${categorySelect.value}</p>
+            <span>${description} • ${paymentMethod ? paymentMethod.textContent : "Cash"}</span>
+          </div>
+          <strong>-₹${amount}</strong>
+        `;
+
+        activityList.prepend(listItem);
+        descriptionInput.value = "";
+        amountInput.value = "";
       });
     </script>
   </body>
